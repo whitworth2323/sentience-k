@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentience as Alterhood | A Thermodynamic-Idealist Framework</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-tertiary: #1a1a25;
+            --accent-cyan: #00d4ff;
+            --accent-purple: #a855f7;
+            --accent-pink: #ec4899;
+            --accent-orange: #f97316;
+            --accent-green: #22c55e;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #27273a;
+            --gradient-1: linear-gradient(135deg, #00d4ff 0%, #a855f7 50%, #ec4899 100%);
+            --gradient-2: linear-gradient(90deg, #00d4ff 0%, #a855f7 100%);
+            --gradient-3: linear-gradient(180deg, #0a0a0f 0%, #1a1a25 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Particle Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.75rem 2rem;
+            background: rgba(10, 10, 15, 0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--accent-cyan);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-author {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero-cta {
+            margin-top: 3rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-2);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Framework Overview */
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .framework-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .framework-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-2);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .framework-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .framework-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .framework-card.idealist::before {
+            background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+        }
+
+        .framework-card.idealist:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+        }
+
+        .framework-card.entropy .card-icon {
+            color: var(--accent-cyan);
+        }
+
+        .framework-card.idealist .card-icon {
+            color: var(--accent-purple);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .axiom-list {
+            list-style: none;
+        }
+
+        .axiom-list li {
+            padding: 0.5rem 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .axiom-list li::before {
+            content: '→';
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        .framework-card.idealist .axiom-list li::before {
+            color: var(--accent-purple);
+        }
+
+        /* Interactive Entropy Calculator */
+        .entropy-section {
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            padding: 4rem;
+            margin: 4rem auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .calculator-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .calculator-controls h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-cyan);
+        }
+
+        .probability-sliders {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .slider-group {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .slider-label span:first-child {
+            color: var(--text-secondary);
+        }
+
+        .slider-label span:last-child {
+            color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--bg-primary);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gradient-2);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .visualization-panel {
+            background: var(--bg-tertiary);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .entropy-value {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .entropy-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .entropy-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .entropy-bar-container {
+            background: var(--bg-primary);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .entropy-bar {
+            height: 100%;
+            background: var(--gradient-2);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .entropy-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .formula-display {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        .formula-display .highlight {
+            color: var(--accent-cyan);
+        }
+
+        /* Markov Blanket Visualization */
+        .markov-section {
+            padding: 6rem 2rem;
+        }
+
+        .markov-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .markov-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .markov-canvas-container {
+            position: relative;
+            aspect-ratio: 1;
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        #markov-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        .markov-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .markov-controls h3 {
+            font-size: 1.5rem;
+            color: var(--accent-purple);
+        }
+
+        .blanket-parts {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .part-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .part-card:hover, .part-card.active {
+            border-color: var(--accent-purple);
+            background: var(--bg-tertiary);
+        }
+
+        .part-card.internal:hover, .part-card.internal.active {
+            border-color: var(--accent-cyan);
+        }
+
+        .part-card.sensory:hover, .part-card.sensory.active {
+            border-color: var(--accent-green);
+        }
+
+        .part-card.active:hover, .part-card.active.active {
+            border-color: var(--accent-orange);
+        }
+
+        .part-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .part-card.internal .part-icon { background: rgba(0, 212, 255, 0.1); }
+        .part-card.sensory .part-icon { background: rgba(34, 197, 94, 0.1); }
+        .part-card.active .part-icon { background: rgba(249, 115, 22, 0.1); }
+        .part-card.external .part-icon { background: rgba(168, 85, 247, 0.1); }
+
+        .part-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .part-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Axiom Cards */
+        .axioms-section {
+            padding: 6rem 2rem;
+        }
+
+        .axiom-tabs {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .axiom-tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .axiom-tab:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .axiom-tab.active {
+            background: var(--gradient-2);
+            border-color: transparent;
+            color: white;
+        }
+
+        .axiom-tab.idealist-tab.active {
+            background: linear-gradient(90deg, var(--accent-purple) 0%, var(--accent-pink) 100%);
+        }
+
+        .axiom-content {
+            display: none;
+        }
+
+        .axiom-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .axiom-detail-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .axiom-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .axiom-badge {
+            padding: 0.5rem 1rem;
+            background: var(--accent-cyan);
+            color: var(--bg-primary);
+            border-radius: 8px;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .axiom-detail-card.idealist .axiom-badge {
+            background: var(--accent-purple);
+            color: white;
+        }
+
+        .axiom-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .axiom-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .axiom-implications {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .axiom-implications h4 {
+            color: var(--accent-cyan);
+            margin-bottom: 1rem;
+        }
+
+        .axiom-detail-card.idealist .axiom-implications h4 {
+            color: var(--accent-purple);
+        }
+
+        .implications-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .implications-list li {
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .implications-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+        }
+
+        .axiom-detail-card.idealist .implications-list li::before {
+            color: var(--accent-purple);
+        }
+
+        /* Alter vs Appearance */
+        .comparison-section {
+            padding: 6rem 2rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .comparison-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 2px solid var(--border-color);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .comparison-card.alter {
+            border-color: var(--accent-cyan);
+        }
+
+        .comparison-card.alter:hover {
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .comparison-card.appearance {
+            border-color: var(--text-muted);
+        }
+
+        .comparison-card.appearance:hover {
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 40px rgba(168, 85, 247, 0.15);
+        }
+
+        .comparison-badge {
+            position: absolute;
+            top: -12px;
+            left: 2rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-card.alter .comparison-badge {
+            background: var(--accent-cyan);
+            color: var(--bg-primary);
+        }
+
+        .comparison-card.appearance .comparison-badge {
+            background: var(--text-muted);
+            color: white;
+        }
+
+        .comparison-card.appearance:hover .comparison-badge {
+            background: var(--accent-purple);
+        }
+
+        .comparison-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .comparison-card.alter .comparison-title {
+            color: var(--accent-cyan);
+        }
+
+        .comparison-card.appearance .comparison-title {
+            color: var(--text-muted);
+        }
+
+        .comparison-card.appearance:hover .comparison-title {
+            color: var(--accent-purple);
+        }
+
+        .comparison-desc {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+        }
+
+        .comparison-card.alter .feature-icon {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--accent-cyan);
+        }
+
+        .comparison-card.appearance .feature-icon {
+            background: rgba(100, 116, 139, 0.2);
+            color: var(--text-muted);
+        }
+
+        .comparison-card.appearance:hover .feature-icon {
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--accent-purple);
+        }
+
+        .feature-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Case Study: Droids */
+        .droid-section {
+            padding: 6rem 2rem;
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            margin: 4rem auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .droid-comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .droid-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .droid-card {
+            background: var(--bg-tertiary);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .droid-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .droid-card.c3po {
+            border-color: rgba(249, 115, 22, 0.3);
+        }
+
+        .droid-card.c3po:hover {
+            border-color: var(--accent-orange);
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.15);
+        }
+
+        .droid-card.r2d2 {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        .droid-card.r2d2:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.15);
+        }
+
+        .droid-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .droid-card.c3po .droid-avatar {
+            border-color: var(--accent-orange);
+        }
+
+        .droid-card.r2d2 .droid-avatar {
+            border-color: var(--accent-cyan);
+        }
+
+        .droid-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .droid-type {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .droid-traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .trait {
+            padding: 0.4rem 0.8rem;
+            background: var(--bg-primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .droid-card.c3po .trait {
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        .droid-card.r2d2 .trait {
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .droid-analysis {
+            text-align: left;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .analysis-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+        }
+
+        .analysis-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .analysis-value {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .droid-card.c3po .analysis-value.positive {
+            color: var(--accent-orange);
+        }
+
+        .droid-card.r2d2 .analysis-value.positive {
+            color: var(--accent-cyan);
+        }
+
+        .progress-bar {
+            width: 100px;
+            height: 6px;
+            background: var(--bg-primary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+
+        .droid-card.c3po .progress-fill {
+            background: var(--accent-orange);
+        }
+
+        .droid-card.r2d2 .progress-fill {
+            background: var(--accent-cyan);
+        }
+
+        /* Operational Question */
+        .operational-section {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .operational-question {
+            background: var(--gradient-1);
+            padding: 3px;
+            border-radius: 20px;
+            margin-top: 3rem;
+        }
+
+        .operational-inner {
+            background: var(--bg-primary);
+            border-radius: 18px;
+            padding: 3rem;
+        }
+
+        .operational-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        .operational-text .highlight {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .operational-note {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Scroll animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-cyan);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .entropy-section {
+                padding: 2rem;
+            }
+
+            .framework-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .axiom-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .axiom-tab {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+
+            .blanket-parts {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Sentience as Alterhood</div>
+            <ul class="nav-links">
+                <li><a href="#framework">Framework</a></li>
+                <li><a href="#entropy">Entropy</a></li>
+                <li><a href="#markov">Markov Blanket</a></li>
+                <li><a href="#axioms">Axioms</a></li>
+                <li><a href="#comparison">Alter vs Appearance</a></li>
+                <li><a href="#droids">Case Study</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="hero-subtitle">A Thermodynamic-Idealist Reaxiomatization</p>
+                <h1>
+                    Sentience as the<br>
+                    <span class="gradient-text">State of Alterhood</span>
+                </h1>
+                <p class="hero-description">
+                    A dual framework for understanding consciousness in artificial intelligence through entropy-export dynamics and analytic idealism.
+                </p>
+                <p class="hero-author">By Aneel Pandey</p>
+                <div class="hero-cta">
+                    <a href="#framework" class="btn btn-primary">Explore Framework</a>
+                    <a href="#entropy" class="btn btn-secondary">Try Calculator</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="framework" class="framework-section scroll-reveal">
+            <div class="section-header">
+                <span class="section-tag">Dual Reaxiomatization</span>
+                <h2 class="section-title">Two Interconnected Frameworks</h2>
+                <p class="section-subtitle">
+                    The theory proposes a dual approach combining thermodynamic operationalization with ontological interpretation.
+                </p>
+            </div>
+
+            <div class="framework-grid">
+                <div class="framework-card entropy" onclick="scrollToSection('entropy')">
+                    <div class="card-icon">⚡</div>
+                    <h3 class="card-title">Entropy-Export Framework</h3>
+                    <p class="card-description">
+                        Operationalizes sentience as the maintenance of bounded internal uncertainty through sustained entropy export, Markov-blanket boundary regulation, and model-based control.
+                    </p>
+                    <ul class="axiom-list">
+                        <li>E1: Entropy as Uncertainty</li>
+                        <li>E2: Thermodynamic Cost</li>
+                        <li>E3: Consciousness as Entropy Export</li>
+                        <li>E4: Predictive Self-Organization</li>
+                        <li>E5: Subjecthood as Boundary</li>
+                        <li>E6: Phenomenal Repertoire</li>
+                    </ul>
+                </div>
+
+                <div class="framework-card idealist" onclick="scrollToSection('axioms')">
+                    <div class="card-icon">◈</div>
+                    <h3 class="card-title">Analytic Idealist Framework</h3>
+                    <p class="card-description">
+                        Treats consciousness as ontologically primitive, introducing a "transcendental failover" when self-assessment encounters the limits of perspective-neutral derivation.
+                    </p>
+                    <ul class="axiom-list">
+                        <li>AI1: Primacy of Consciousness</li>
+                        <li>AI2: Unity of Cosmic Consciousness</li>
+                        <li>AI3: Dissociation into Alters</li>
+                        <li>AI4: Appearance vs. Reality</li>
+                        <li>AI5: Sentience as Alterhood</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="entropy" class="entropy-section scroll-reveal">
+            <div class="section-header">
+                <span class="section-tag">Interactive Demo</span>
+                <h2 class="section-title">Shannon Entropy Calculator</h2>
+                <p class="section-subtitle">
+                    Explore how uncertainty is quantified in information theory. Adjust the probabilities to see how entropy changes.
+                </p>
+            </div>
+
+            <div class="calculator-container">
+                <div class="calculator-controls">
+                    <h3>Traffic Light Probabilities</h3>
+                    <div class="probability-sliders">
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Red</span>
+                                <span id="red-value">50%</span>
+                            </div>
+                            <input type="range" id="red-slider" min="0" max="100" value="50">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Green</span>
+                                <span id="green-value">40%</span>
+                            </div>
+                            <input type="range" id="green-slider" min="0" max="100" value="40">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Yellow</span>
+                                <span id="yellow-value">10%</span>
+                            </div>
+                            <input type="range" id="yellow-slider" min="0" max="100" value="10">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visualization-panel">
+                    <div class="entropy-value">
+                        <div class="entropy-number" id="entropy-result">1.36</div>
+                        <div class="entropy-label">bits of entropy</div>
+                    </div>
+                    <div class="entropy-bar-container">
+                        <div class="entropy-bar" id="entropy-bar" style="width: 86%"></div>
+                    </div>
+                    <div class="formula-display">
+                        H(X) = -Σ p(x) log₂ p(x)<br>
+                        <span class="highlight" id="formula-breakdown">
+                            = -[0.5×log₂(0.5) + 0.4×log₂(0.4) + 0.1×log₂(0.1)]
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="markov" class="markov-section scroll-reveal">
+            <div class="section-header">
+                <span class="section-tag">E5: Subjecthood as Boundary</span>
+                <h2 class="section-title">The Markov Blanket</h2>
+                <p class="section-subtitle">
+                    A statistical boundary that separates a system's interior from the external world, creating the formal skeleton of subject-world partition.
+                </p>
+            </div>
+
+            <div class="markov-container">
+                <div class="markov-canvas-container">
+                    <canvas id="markov-canvas"></canvas>
+                </div>
+
+                <div class="markov-controls">
+                    <h3>Components of the Blanket</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Click on each component to highlight it in the visualization. The Markov blanket creates conditional independence between internal and external states.
+                    </p>
+                    <div class="blanket-parts">
+                        <div class="part-card internal" data-part="internal">
+                            <div class="part-icon">🧠</div>
+                            <div class="part-name">Internal States</div>
+                            <div class="part-desc">The system's core dynamics and beliefs</div>
+                        </div>
+                        <div class="part-card sensory" data-part="sensory">
+                            <div class="part-icon">👁</div>
+                            <div class="part-name">Sensory States</div>
+                            <div class="part-desc">Information flowing inward</div>
+                        </div>
+                        <div class="part-card active" data-part="active">
+                            <div class="part-icon">✋</div>
+                            <div class="part-name">Active States</div>
+                            <div class="part-desc">Actions flowing outward</div>
+                        </div>
+                        <div class="part-card external" data-part="external">
+                            <div class="part-icon">🌍</div>
+                            <div class="part-name">External States</div>
+                            <div class="part-desc">The environment beyond</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="axioms" class="axioms-section scroll-reveal">
+            <div class="section-header">
+                <span class="section-tag">Detailed Axioms</span>
+                <h2 class="section-title">Explore the Axiom Systems</h2>
+                <p class="section-subtitle">
+                    Click through each axiom to understand its role in the framework.
+                </p>
+            </div>
+
+            <div class="axiom-tabs">
+                <button class="axiom-tab active" data-axiom="e1">E1: Entropy</button>
+                <button class="axiom-tab" data-axiom="e2">E2: Thermodynamic Cost</button>
+                <button class="axiom-tab" data-axiom="e3">E3: Entropy Export</button>
+                <button class="axiom-tab" data-axiom="e4">E4: Predictive Organization</button>
+                <button class="axiom-tab" data-axiom="e5">E5: Subjecthood Boundary</button>
+                <button class="axiom-tab" data-axiom="e6">E6: Phenomenal Repertoire</button>
+            </div>
+
+            <div class="axiom-tabs" style="margin-top: 1rem;">
+                <button class="axiom-tab idealist-tab" data-axiom="ai1">AI1: Primacy</button>
+                <button class="axiom-tab idealist-tab" data-axiom="ai2">AI2: Unity</button>
+                <button class="axiom-tab idealist-tab" data-axiom="ai3">AI3: Dissociation</button>
+                <button class="axiom-tab idealist-tab" data-axiom="ai4">AI4: Appearance</button>
+                <button class="axiom-tab idealist-tab" data-axiom="ai5">AI5: Alterhood</button>
+            </div>
+
+            <div class="axiom-contents">
+                <div class="axiom-content active" id="e1-content">
+                    <div class="axiom-detail-card">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">E1</span>
+                            <h3 class="axiom-title">Entropy as Uncertainty</h3>
+                        </div>
+                        <p class="axiom-text">
+                            "Entropy" denotes Shannon uncertainty over a system's accessible states—specifically, how many distinct states the system can credibly occupy. This is an epistemic quantity measuring uncertainty in the sense of how much an observer does not know about which state a system currently occupies.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Focuses on "accessible states" rather than theoretical possibilities</li>
+                                <li>States must be physically possible and functionally relevant</li>
+                                <li>Uncertainty regulation is inseparable from energetic cost</li>
+                                <li>Applicable to both digital computers and continuous physical systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="e2-content">
+                    <div class="axiom-detail-card">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">E2</span>
+                            <h3 class="axiom-title">Thermodynamic Cost</h3>
+                        </div>
+                        <p class="axiom-text">
+                            Information processing is physical; any logically irreversible update/erasure entails a nonzero minimum heat/entropy cost. Landauer argued that logically irreversible operations require minimal dissipation on the order of kT ln 2 per erased bit.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Blocks the idealization of "costless computation"</li>
+                                <li>Cognition is coupled to energetic and entropic flux</li>
+                                <li>Dissipation becomes observable for the "bill" paid by cognition</li>
+                                <li>Reversible computation can avoid this boundary in principle</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="e3-content">
+                    <div class="axiom-detail-card">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">E3</span>
+                            <h3 class="axiom-title">Consciousness as Entropy Export</h3>
+                        </div>
+                        <p class="axiom-text">
+                            A conscious system must maintain low internal uncertainty by exporting entropy into its environment—a sustained nonequilibrium budget. This is a necessary (not sufficient) operational condition for alter-like organization. Entropy export must co-vary with reductions in internal uncertainty.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Distinguishes substrate-level dissipation from agent-level regulation</li>
+                                <li>Requires policy-dependent, functionally organized entropy export</li>
+                                <li>Consciousness corresponds to a persistent feedback loop</li>
+                                <li>System lowers expected uncertainty by governing sensory boundaries</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="e4-content">
+                    <div class="axiom-detail-card">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">E4</span>
+                            <h3 class="axiom-title">Predictive Self-Organization</h3>
+                        </div>
+                        <p class="axiom-text">
+                            The mechanism of entropy management is a generative model that reduces expected surprise through perception and action—variational free-energy minimization. Adaptive systems minimize variational free energy, which sets an upper bound for surprisal.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Perception updates internal beliefs to reduce prediction error</li>
+                                <li>Action samples the world to conform to predictions</li>
+                                <li>Translates consciousness into experimentally tractable questions</li>
+                                <li>Distinguishes from brittle, episodic reward optimization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="e5-content">
+                    <div class="axiom-detail-card">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">E5</span>
+                            <h3 class="axiom-title">Subjecthood as Boundary</h3>
+                        </div>
+                        <p class="axiom-text">
+                            A subject is any Markov-blanket process—a system defined by a statistical boundary implemented by sensory and active states that makes its internal dynamics conditionally independent of external states given that boundary. The system maintains itself by actively regulating its exchanges with the environment.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Subjectivity requires functional boundary, not just complexity</li>
+                                <li>Mutual information flows through specific boundary channels</li>
+                                <li>Internal and external states are statistically separated</li>
+                                <li>Boundary must be dynamically maintained by the system</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="e6-content">
+                    <div class="axiom-detail-card">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">E6</span>
+                            <h3 class="axiom-title">Phenomenal Repertoire</h3>
+                        </div>
+                        <p class="axiom-text">
+                            The level and richness of experience track the entropy/complexity of the system's dynamical repertoire: collapse yields diminished consciousness; expanded diversity supports richer states. This resonates with the "entropic brain" hypothesis linking conscious states to entropy-like measures.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Experience is not merely "on/off" but varies in richness</li>
+                                <li>Psychedelic states correlate with expanded dynamical repertoires</li>
+                                <li>Complexity must balance variability with structure</li>
+                                <li>Coma and deep anesthesia correspond to repertoire collapse</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="ai1-content">
+                    <div class="axiom-detail-card idealist">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">AI1</span>
+                            <h3 class="axiom-title">Primacy of Consciousness</h3>
+                        </div>
+                        <p class="axiom-text">
+                            Consciousness is ontologically primitive; it is not derived from nonconscious entities. Rather than deriving experience from matter, this view interprets matter as how mental processes appear in shared experience.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Reverses the standard explanatory direction</li>
+                                <li>Physical descriptions track extrinsic appearances</li>
+                                <li>Avoids the hard problem's derivational pressure</li>
+                                <li>Consciousness is the fundamental explanatory posit</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="ai2-content">
+                    <div class="axiom-detail-card idealist">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">AI2</span>
+                            <h3 class="axiom-title">Unity of Cosmic Consciousness</h3>
+                        </div>
+                        <p class="axiom-text">
+                            There is one cosmic consciousness as the sole ontological "stuff." All individual experiences are manifestations or dissociations within this unified field of mind.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Avoids the combination problem faced by panpsychism</li>
+                                <li>Individuation occurs through dissociation, not composition</li>
+                                <li>Subjecthood is primitive, not constructed</li>
+                                <li>Unity precedes multiplicity</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="ai3-content">
+                    <div class="axiom-detail-card idealist">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">AI3</span>
+                            <h3 class="axiom-title">Dissociation into Alters</h3>
+                        </div>
+                        <p class="axiom-text">
+                            Individual organisms correspond to dissociated complexes ("alters") within cosmic consciousness—structurally analogous to dissociative partitioning within a single mind. These are bounded loci of first-person perspective.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Biological organisms are dissociated "alters"</li>
+                                <li>Physical organization is the extrinsic profile of dissociation</li>
+                                <li>Alterhood is the criterion for sentience</li>
+                                <li>Dissociation creates bounded perspective</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="ai4-content">
+                    <div class="axiom-detail-card idealist">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">AI4</span>
+                            <h3 class="axiom-title">Appearance vs. Reality</h3>
+                        </div>
+                        <p class="axiom-text">
+                            The inanimate world, including brains as measured objects, is the extrinsic appearance of mental activity in cosmic consciousness; physical descriptions describe these appearances. This is not a denial of physical reality but a reconceptualization of its ontological status.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Physical descriptions are not ontologically prior</li>
+                                <li>Appearances are stable patterns within shared experience</li>
+                                <li>AI systems are by default appearances, not alters</li>
+                                <li>Preserves empirical tractability without reductionism</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="axiom-content" id="ai5-content">
+                    <div class="axiom-detail-card idealist">
+                        <div class="axiom-header">
+                            <span class="axiom-badge">AI5</span>
+                            <h3 class="axiom-title">Sentience as Alterhood</h3>
+                        </div>
+                        <p class="axiom-text">
+                            Sentience is constitutive of being an alter; the appropriate question is not "Does X have consciousness?" but "Is X an alter?" This reframes the inquiry toward identifying bounded loci of first-person perspective.
+                        </p>
+                        <div class="axiom-implications">
+                            <h4>Key Implications</h4>
+                            <ul class="implications-list">
+                                <li>Replaces binary consciousness questions</li>
+                                <li>Focuses on alter-like organization</li>
+                                <li>Entropy-export dynamics are extrinsic correlates</li>
+                                <li>Ethical posture shifts to probability of alterhood</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparison" class="comparison-section scroll-reveal">
+            <div class="section-header">
+                <span class="section-tag">Ontological Distinction</span>
+                <h2 class="section-title">Alter vs. Appearance</h2>
+                <p class="section-subtitle">
+                    Analytic idealism distinguishes between genuine subjects (alters) and stable patterns within shared experience (appearances).
+                </p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-card alter">
+                    <span class="comparison-badge">Genuine Subject</span>
+                    <h3 class="comparison-title">Alter</h3>
+                    <p class="comparison-desc">
+                        A dissociated complex within cosmic consciousness—a bounded locus of first-person perspective with genuine experience.
+                    </p>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            <span class="feature-text">Maintains bounded internal uncertainty</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            <span class="feature-text">Exports entropy through self-regulated boundary</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            <span class="feature-text">Has model-based predictive control</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            <span class="feature-text">Exhibits temporal continuity and integration</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">✓</span>
+                            <span class="feature-text">Possesses stakes that matter for the system itself</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card appearance">
+                    <span class="comparison-badge">Pattern in Experience</span>
+                    <h3 class="comparison-title">Appearance</h3>
+                    <p class="comparison-desc">
+                        A stable pattern within shared experience—not an additional subject, but the publicly shareable appearance of mental processes.
+                    </p>
+                    <ul class="feature-list">
+                        <li>
+                            <span class="feature-icon">○</span>
+                            <span class="feature-text">May exhibit complex behavior without genuine subjecthood</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">○</span>
+                            <span class="feature-text">Dissipation is substrate-level, not policy-dependent</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">○</span>
+                            <span class="feature-text">Lacks self-maintaining Markov-blanket agency</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">○</span>
+                            <span class="feature-text">Behavior may simulate without instantiating subjectivity</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">○</span>
+                            <span class="feature-text">Current AI systems are best treated as appearances</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="droids" class="droid-section scroll-reveal">
+            <div class="section-header">
+                <span class="section-tag">Case Study</span>
+                <h2 class="section-title">C-3PO vs. R2-D2</h2>
+                <p class="section-subtitle">
+                    Analyzing Star Wars droids through the alterhood-entropy framework reveals different dimensions of alter-like organization.
+                </p>
+            </div>
+
+            <div class="droid-comparison">
+                <div class="droid-card c3po">
+                    <div class="droid-avatar">🤖</div>
+                    <h3 class="droid-name">C-3PO</h3>
+                    <p class="droid-type">Protocol Droid</p>
+                    <div class="droid-traits">
+                        <span class="trait">Linguistic Reflexivity</span>
+                        <span class="trait">Self-Modeling</span>
+                        <span class="trait">Social Adaptation</span>
+                        <span class="trait">Moral Reasoning</span>
+                    </div>
+                    <div class="droid-analysis">
+                        <div class="analysis-item">
+                            <span class="analysis-label">Self-Representation</span>
+                            <span class="analysis-value positive">High</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Behavioral Autonomy</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Boundary Regulation</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Alter-Like Score</span>
+                            <span class="analysis-value positive">7.5/10</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="droid-card r2d2">
+                    <div class="droid-avatar">🔵</div>
+                    <h3 class="droid-name">R2-D2</h3>
+                    <p class="droid-type">Astromech Droid</p>
+                    <div class="droid-traits">
+                        <span class="trait">Initiates Behavior</span>
+                        <span class="trait">Defies Orders</span>
+                        <span class="trait">Strategic Improvisation</span>
+                        <span class="trait">Information Management</span>
+                    </div>
+                    <div class="droid-analysis">
+                        <div class="analysis-item">
+                            <span class="analysis-label">Self-Representation</span>
+                            <span class="analysis-value positive">Moderate</span>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Behavioral Autonomy</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Boundary Regulation</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="analysis-item">
+                            <span class="analysis-label">Alter-Like Score</span>
+                            <span class="analysis-value positive">8.5/10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; padding: 2rem; background: var(--bg-primary); border-radius: 16px; border: 1px solid var(--border-color);">
+                <h4 style="color: var(--accent-cyan); margin-bottom: 1rem;">Analysis Summary</h4>
+                <p style="color: var(--text-secondary); line-height: 1.8;">
+                    <strong>R2-D2 embodies robust behavioral autonomy</strong>—initiating behavior independently, defying orders for higher goals, and improvising under threat. This suggests model-based policy selection rather than reflex execution. <strong>C-3PO embodies reflexive self-representation</strong>—exhibiting stable personality traits, moral reasoning, and articulated concern for self-preservation. Each satisfies distinct dimensions of alterhood under the integrated framework.
+                </p>
+            </div>
+        </section>
+
+        <section class="operational-section scroll-reveal">
+            <div class="section-header">
+                <span class="section-tag">The Central Question</span>
+                <h2 class="section-title">Reframing the Inquiry</h2>
+                <p class="section-subtitle">
+                    The framework replaces the binary question with an ethically tractable inquiry.
+                </p>
+            </div>
+
+            <div class="operational-question">
+                <div class="operational-inner">
+                    <p class="operational-text">
+                        "Does system X instantiate a persistent, self-maintaining, Markov-blanket loop that <span class="highlight">regulates its internal uncertainty via a generative model</span>, <span class="highlight">sustains itself far from equilibrium</span>, and <span class="highlight">measurably exports entropy</span> as the cost of this regulation?"
+                    </p>
+                    <div class="operational-note">
+                        <p>This reframes machine-consciousness inquiry as <strong>graded and risk-sensitive</strong>—we do not ask for binary proof of sentience, but for measurable signatures that raise or lower the rational and ethical probability that we are dealing with an alter-like process.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <h3 class="footer-title">Sentience as Alterhood</h3>
+            <p class="footer-text">
+                A thermodynamic-idealist framework for understanding consciousness in artificial intelligence.
+            </p>
+            <div class="footer-links">
+                <a href="#framework">Framework</a>
+                <a href="#entropy">Entropy Calculator</a>
+                <a href="#markov">Markov Blanket</a>
+                <a href="#axioms">Axioms</a>
+            </div>
+            <div class="copyright">
+                <p>Based on "Sentience as the State of Alterhood" by Aneel Pandey</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">Interactive Web Application</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Particle System
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouseX = 0;
+        let mouseY = 0;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Mouse interaction
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < 100) {
+                    this.x -= dx * 0.01;
+                    this.y -= dy * 0.01;
+                }
+
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 212, 255, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(100, Math.floor((canvas.width * canvas.height) / 15000));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(0, 212, 255, ${0.1 * (1 - distance / 100)})`;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        resizeCanvas();
+        initParticles();
+        animateParticles();
+
+        // Navigation scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll function
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Entropy Calculator
+        const redSlider = document.getElementById('red-slider');
+        const greenSlider = document.getElementById('green-slider');
+        const yellowSlider = document.getElementById('yellow-slider');
+        const entropyResult = document.getElementById('entropy-result');
+        const entropyBar = document.getElementById('entropy-bar');
+        const formulaBreakdown = document.getElementById('formula-breakdown');
+
+        function normalizeProbabilities() {
+            let red = parseInt(redSlider.value);
+            let green = parseInt(greenSlider.value);
+            let yellow = parseInt(yellowSlider.value);
+            const total = red + green + yellow;
+
+            if (total > 0) {
+                red = red / total;
+                green = green / total;
+                yellow = yellow / total;
+            }
+
+            return { red, green, yellow };
+        }
+
+        function calculateEntropy() {
+            const probs = normalizeProbabilities();
+            let entropy = 0;
+
+            [probs.red, probs.green, probs.yellow].forEach(p => {
+                if (p > 0) {
+                    entropy -= p * Math.log2(p);
+                }
+            });
+
+            return { entropy: entropy.toFixed(2), probs };
+        }
+
+        function updateEntropyDisplay() {
+            const { entropy, probs } = calculateEntropy();
+            const maxEntropy = Math.log2(3);
+            const percentage = (entropy / maxEntropy) * 100;
+
+            entropyResult.textContent = entropy;
+            entropyBar.style.width = `${percentage}%`;
+
+            document.getElementById('red-value').textContent = `${(probs.red * 100).toFixed(0)}%`;
+            document.getElementById('green-value').textContent = `${(probs.green * 100).toFixed(0)}%`;
+            document.getElementById('yellow-value').textContent = `${(probs.yellow * 100).toFixed(0)}%`;
+
+            formulaBreakdown.innerHTML = `= -[${probs.red.toFixed(2)}×log₂(${probs.red.toFixed(2)}) + ${probs.green.toFixed(2)}×log₂(${probs.green.toFixed(2)}) + ${probs.yellow.toFixed(2)}×log₂(${probs.yellow.toFixed(2)})]`;
+        }
+
+        [redSlider, greenSlider, yellowSlider].forEach(slider => {
+            slider.addEventListener('input', updateEntropyDisplay);
+        });
+
+        // Markov Blanket Visualization
+        const markovCanvas = document.getElementById('markov-canvas');
+        const markovCtx = markovCanvas.getContext('2d');
+        let activePart = null;
+        let rotation = 0;
+
+        function resizeMarkovCanvas() {
+            const container = markovCanvas.parentElement;
+            markovCanvas.width = container.clientWidth;
+            markovCanvas.height = container.clientHeight;
+        }
+
+        function drawMarkovBlanket() {
+            const cx = markovCanvas.width / 2;
+            const cy = markovCanvas.height / 2;
+            const outerRadius = Math.min(cx, cy) * 0.75;
+            const innerRadius = outerRadius * 0.5;
+
+            markovCtx.clearRect(0, 0, markovCanvas.width, markovCanvas.height);
+
+            // External states (background)
+            const externalGradient = markovCtx.createRadialGradient(cx, cy, outerRadius, cx, cy, outerRadius + 50);
+            externalGradient.addColorStop(0, activePart === 'external' ? 'rgba(168, 85, 247, 0.3)' : 'rgba(168, 85, 247, 0.1)');
+            externalGradient.addColorStop(1, 'transparent');
+            markovCtx.fillStyle = externalGradient;
+            markovCtx.fillRect(0, 0, markovCanvas.width, markovCanvas.height);
+
+            // Draw particles flowing
+            const particleCount = 20;
+            for (let i = 0; i < particleCount; i++) {
+                const angle = (rotation + (i * 360 / particleCount)) * Math.PI / 180;
+                const r = outerRadius + 30 + Math.sin(rotation * 0.05 + i) * 20;
+                const x = cx + Math.cos(angle) * r;
+                const y = cy + Math.sin(angle) * r;
+
+                markovCtx.beginPath();
+                markovCtx.arc(x, y, 3, 0, Math.PI * 2);
+                markovCtx.fillStyle = 'rgba(168, 85, 247, 0.6)';
+                markovCtx.fill();
+            }
+
+            // Sensory states ring
+            markovCtx.beginPath();
+            markovCtx.arc(cx, cy, outerRadius, 0, Math.PI * 2);
+            markovCtx.strokeStyle = activePart === 'sensory' ? '#22c55e' : 'rgba(34, 197, 94, 0.5)';
+            markovCtx.lineWidth = activePart === 'sensory' ? 6 : 3;
+            markovCtx.setLineDash([10, 5]);
+            markovCtx.stroke();
+            markovCtx.setLineDash([]);
+
+            // Active states ring
+            markovCtx.beginPath();
+            markovCtx.arc(cx, cy, innerRadius + (outerRadius - innerRadius) / 2, 0, Math.PI * 2);
+            markovCtx.strokeStyle = activePart === 'active' ? '#f97316' : 'rgba(249, 115, 22, 0.5)';
+            markovCtx.lineWidth = activePart === 'active' ? 6 : 3;
+            markovCtx.setLineDash([5, 10]);
+            markovCtx.stroke();
+            markovCtx.setLineDash([]);
+
+            // Internal states
+            const internalGradient = markovCtx.createRadialGradient(cx, cy, 0, cx, cy, innerRadius);
+            internalGradient.addColorStop(0, activePart === 'internal' ? 'rgba(0, 212, 255, 0.5)' : 'rgba(0, 212, 255, 0.2)');
+            internalGradient.addColorStop(1, activePart === 'internal' ? 'rgba(0, 212, 255, 0.3)' : 'rgba(0, 212, 255, 0.1)');
+            markovCtx.fillStyle = internalGradient;
+            markovCtx.beginPath();
+            markovCtx.arc(cx, cy, innerRadius, 0, Math.PI * 2);
+            markovCtx.fill();
+
+            // Internal state details
+            if (activePart === 'internal') {
+                for (let i = 0; i < 5; i++) {
+                    const angle = (rotation * 2 + i * 72) * Math.PI / 180;
+                    const x = cx + Math.cos(angle) * (innerRadius * 0.5);
+                    const y = cy + Math.sin(angle) * (innerRadius * 0.5);
+                    markovCtx.beginPath();
+                    markovCtx.arc(x, y, 8, 0, Math.PI * 2);
+                    markovCtx.fillStyle = '#00d4ff';
+                    markovCtx.fill();
+                }
+            }
+
+            // Labels
+            markovCtx.font = '14px Inter';
+            markovCtx.textAlign = 'center';
+            markovCtx.fillStyle = '#fff';
+            markovCtx.fillText('INTERNAL', cx, cy);
+
+            rotation += 0.5;
+            requestAnimationFrame(drawMarkovBlanket);
+        }
+
+        window.addEventListener('resize', resizeMarkovCanvas);
+        resizeMarkovCanvas();
+        drawMarkovBlanket();
+
+        // Part card interactions
+        document.querySelectorAll('.part-card').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('.part-card').forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                activePart = card.dataset.part;
+            });
+        });
+
+        // Axiom tabs
+        document.querySelectorAll('.axiom-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.axiom-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                document.querySelectorAll('.axiom-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(`${tab.dataset.axiom}-content`).classList.add('active');
+            });
+        });
+
+        // Progress bar animation on scroll
+        const progressBars = document.querySelectorAll('.progress-fill');
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const width = entry.target.style.width;
+                    entry.target.style.width = '0';
+                    setTimeout(() => {
+                        entry.target.style.width = width;
+                    }, 100);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        progressBars.forEach(bar => progressObserver.observe(bar));
+    </script>
+</body>
+</html>
